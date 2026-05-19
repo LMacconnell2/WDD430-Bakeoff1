@@ -1,13 +1,13 @@
 import { writable } from 'svelte/store';
 
-export type User = {
+export type user = {
   user_id: number;
   user_email: string;
   user_type: number;
 };
 
 type AuthState = {
-  user: User | null;
+  user: user | null;
   initialized: boolean;
 };
 
@@ -22,7 +22,7 @@ function createAuth() {
   return {
     subscribe,
 
-    setUser: (user: User | null) =>
+    setUser: (user: user | null) =>
       update(state => ({
         ...state,
         user

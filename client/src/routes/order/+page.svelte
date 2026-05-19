@@ -17,9 +17,9 @@
     quantity: number;
   };
 
-  let menu: MenuItem[] = [];
-  let cart: CartItem[] = [];
-  let loading = true;
+  let menu = $state<MenuItem[]>([]);
+  let cart = $state<CartItem[]>([]);
+  let loading = $state(true);
 
   /* ---------------- MENU ---------------- */
 
@@ -144,12 +144,13 @@
 
   /* ---------------- TOTAL ---------------- */
 
-  const total = $derived(() =>
-    cart.reduce(
-      (sum, item) => sum + Number(item.price) * (item.quantity || 1),
-      0
-    )
-  );
+const total = $derived(
+  cart.reduce(
+    (sum, item) =>
+      sum + Number(item.price) * (item.quantity || 1),
+    0
+  )
+);
 </script>
 
 <div class="page">
@@ -168,7 +169,7 @@
           <div class="card">
 
             <img
-              src={item.image_url}
+              src="https://picsum.photos/300/300"
               alt={item.name}
               class="card__img"
             />
@@ -187,7 +188,7 @@
 
                 <button
                   class="add-btn"
-                  on:click={() => addToCart(item.pizza_id)}
+                  onclick={() => addToCart(item.pizza_id)}
                 >
                   Add to Cart
                 </button>
@@ -214,7 +215,7 @@
                   </span>
 
                   <button
-                    on:click={() =>
+                    onclick={() =>
                       removeFromCart(item.cart_item_id)
                     }
                   >
@@ -231,7 +232,7 @@
 
             <button
               class="checkout"
-              on:click={checkout}
+              onclick={checkout}
             >
               Checkout
             </button>

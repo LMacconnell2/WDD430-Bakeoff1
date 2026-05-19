@@ -8,7 +8,7 @@
     image_url: string;
   };
 
-  let featured: Pizza[] = [];
+  let featured: Pizza[] = $state([]);
 
   onMount(async () => {
     try {
@@ -61,7 +61,7 @@
       {#each featured as pizza}
         <div class="featured__grid-card">
           <img
-            src={pizza.image_url}
+            src="https://picsum.photos/300/300"
             class="grid-card__img"
             alt={pizza.name}
           />

@@ -1,11 +1,10 @@
 <script lang="ts">
-  let form = {
+  let form = $state({
     subject: '',
     message: ''
-  };
-
-  let status: 'idle' | 'success' | 'unauthorized' | 'error' = 'idle';
-  let loading = false;
+  });
+  let status = $state<'idle' | 'success' | 'unauthorized' | 'error'>('idle');
+  let loading = $state(false);
 
   async function handleSubmit(event: SubmitEvent) {
     event.preventDefault();
@@ -102,7 +101,7 @@
   {/if}
 
   <!-- Contact Form -->
-  <form class="form" on:submit={handleSubmit}>
+  <form class="form" onsubmit={handleSubmit}>
     <div class="formGroup">
       <label for="subject">Subject</label>
 

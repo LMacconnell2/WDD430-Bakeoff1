@@ -1,7 +1,6 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import { user } from './stores/auth'; // adjust to your auth store
-  import { writable } from 'svelte/store';
+  import { auth } from '../../lib/stores/auth';
 
   let email = '';
   let password = '';
@@ -27,10 +26,10 @@
 
       const data = await res.json();
 
-      // store user globally
-      user.set(data.user);
+      // update auth store
+      auth.setUser(data.user);
 
-      // SPA navigation
+      // navigate
       goto('/dashboard');
 
     } catch (err) {

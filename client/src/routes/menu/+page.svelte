@@ -90,7 +90,7 @@
         type="text"
         placeholder="Search pizzas (e.g. Calabresa)..."
         bind:value={search}
-        on:input={() => {
+        oninput={() => {
           page = 1;
         }}
       />
@@ -103,7 +103,7 @@
         id="category"
         class="menuSelect"
         bind:value={category}
-        on:change={() => {
+        onchange={() => {
           page = 1;
         }}
       >
@@ -150,7 +150,7 @@
   <div class="pagination">
     <button
       disabled={page === 1}
-      on:click={previousPage}
+      onclick={previousPage}
     >
       Previous
     </button>
@@ -159,7 +159,7 @@
 
     <button
       disabled={menu.length < limit}
-      on:click={nextPage}
+      onclick={nextPage}
     >
       Next
     </button>
